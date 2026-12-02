@@ -13,6 +13,16 @@ let conexion=mysql.createConnection({
     user: process.env.MYSQLUSER,
     password: process.env.MYSQLPASSWORD
 });
+conexion.query(`CREATE TABLE IF NOT EXISTS info (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombres VARCHAR(100),
+  celular VARCHAR(20),
+  correo VARCHAR(100),
+  mensaje TEXT
+)`, function(error){
+  if (error) console.log("Error creando tabla:", error);
+  else console.log("Tabla info lista");
+});
 app.set("view engine", "ejs");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}))
@@ -44,6 +54,6 @@ conexion.query(registrar, function(error){
 });
 });
 
-app.listen(3000, () => {
+app.listen(process.env.PORT || 3000, () => {
   console.log("Servidor creado en localhost");
 })
