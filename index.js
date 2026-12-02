@@ -6,22 +6,23 @@ app.use("/css", express.static(__dirname + "/css"));
 app.use("/img", express.static(__dirname + "/img"));
 app.use("/js", express.static(__dirname + "/js"));
 
-let conexion=mysql.createConnection({
-    host: process.env.MYSQLHOST,
-    port: process.env.MYSQLPORT,
-    database: process.env.MYSQLDATABASE,
-    user: process.env.MYSQLUSER,
-    password: process.env.MYSQLPASSWORD
-});
-conexion.query(`CREATE TABLE IF NOT EXISTS info (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  nombres VARCHAR(100),
-  celular VARCHAR(20),
-  correo VARCHAR(100),
-  mensaje TEXT
-)`, function(error){
-  if (error) console.log("Error creando tabla:", error);
-  else console.log("Tabla info lista");
+let conexion = mysql.createConnection(process.env.MYSQL_URL);
+
+conexion.connect(function(error){
+  if (error) console.log("Error de conexión:", error.message);
+  else {
+    console.log("Conectado a MySQL");
+    conexion.query(`CREATE TABLE IF NOT EXISTS info (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      nombres VARCHAR(100),
+      celular VARCHAR(20),
+      correo VARCHAR(100),
+      mensaje TEXT
+    )`, function(err){
+      if (err) console.log("Error creando tabla:", err.message);
+      else console.log("Tabla info lista");
+    });
+  }
 });
 app.set("view engine", "ejs");
 app.use(express.json());
